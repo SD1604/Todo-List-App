@@ -1,0 +1,279 @@
+/* ── Todo Wrapper ─────────────────────────────────── */
+.todo-wrapper {
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 64px 20px 80px;
+  box-sizing: border-box;
+}
+
+/* ── Card ─────────────────────────────────────────── */
+.todo-card {
+  width: 100%;
+  max-width: 520px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 36px 36px 32px;
+  box-sizing: border-box;
+
+  @media (max-width: 600px) {
+    padding: 24px 20px;
+    border-radius: 16px;
+  }
+}
+
+/* ── Header ───────────────────────────────────────── */
+.todo-header {
+  margin-bottom: 20px;
+}
+
+.todo-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.todo-icon {
+  font-size: 18px;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.todo-title {
+  font-family: var(--heading);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--text-h);
+  margin: 0;
+}
+
+.todo-subtitle {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 0;
+  padding-left: 28px;
+}
+
+/* ── Progress Bar ─────────────────────────────────── */
+.progress-bar-track {
+  height: 3px;
+  background: var(--border);
+  border-radius: 99px;
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 99px;
+  transition: width 0.4s ease;
+}
+
+/* ── Input Row ────────────────────────────────────── */
+.todo-input-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.todo-input {
+  flex: 1;
+  height: 44px;
+  padding: 0 14px;
+  font-family: var(--sans);
+  font-size: 15px;
+  color: var(--text-h);
+  background: var(--input-bg);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+
+  &::placeholder {
+    color: var(--text-muted);
+  }
+
+  &:focus {
+    border-color: var(--accent);
+  }
+}
+
+.todo-add-btn {
+  height: 44px;
+  padding: 0 20px;
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    opacity 0.15s,
+    transform 0.1s;
+
+  &:hover {
+    opacity: 0.88;
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+/* ── Filter Tabs ──────────────────────────────────── */
+.todo-filters {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.filter-btn {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 5px 12px;
+  cursor: pointer;
+  transition:
+    color 0.15s,
+    background 0.15s,
+    border-color 0.15s;
+
+  &:hover {
+    color: var(--text-h);
+    background: var(--hover-bg);
+  }
+}
+
+.filter-btn--active {
+  color: var(--accent);
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
+}
+
+/* ── Todo List ────────────────────────────────────── */
+.todo-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.todo-empty {
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-muted);
+  padding: 28px 0;
+}
+
+/* ── Todo Item ────────────────────────────────────── */
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--item-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition:
+    border-color 0.15s,
+    opacity 0.2s;
+
+  &:hover {
+    border-color: var(--border-hover);
+  }
+}
+
+.todo-item--done {
+  opacity: 0.55;
+}
+
+/* ── Checkbox ─────────────────────────────────────── */
+.todo-check {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-hover);
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+  padding: 0;
+
+  &:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: var(--accent-bg);
+    color: var(--accent);
+  }
+}
+
+.todo-check--done {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  cursor: default;
+}
+
+/* ── Task text ────────────────────────────────────── */
+.todo-task {
+  flex: 1;
+  font-size: 15px;
+  color: var(--text-h);
+  line-height: 1.4;
+  word-break: break-word;
+
+  .todo-item--done & {
+    text-decoration: line-through;
+    color: var(--text-muted);
+  }
+}
+
+/* ── Delete button ────────────────────────────────── */
+.todo-delete-btn {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition:
+    opacity 0.15s,
+    background 0.15s,
+    color 0.15s;
+  padding: 0;
+
+  .todo-item:hover & {
+    opacity: 1;
+  }
+
+  &:hover {
+    background: var(--delete-hover-bg);
+    color: var(--delete-color);
+  }
+}

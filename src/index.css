@@ -1,0 +1,88 @@
+@import url("https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=DM+Sans:wght@400;500&display=swap");
+
+:root {
+  /* Palette */
+  --accent: #5b4eff;
+  --accent-bg: rgba(91, 78, 255, 0.08);
+  --accent-border: rgba(91, 78, 255, 0.25);
+
+  /* Text */
+  --text-h: #0f0d1a;
+  --text: #4b4860;
+  --text-muted: #9490a8;
+
+  /* Surfaces */
+  --bg: #f5f4fb;
+  --card-bg: #ffffff;
+  --item-bg: #faf9fd;
+  --input-bg: #faf9fd;
+  --hover-bg: rgba(91, 78, 255, 0.05);
+
+  /* Borders */
+  --border: #e8e6f0;
+  --border-hover: #ccc8de;
+
+  /* Delete button */
+  --delete-hover-bg: rgba(239, 68, 68, 0.08);
+  --delete-color: #ef4444;
+
+  /* Typography */
+  --sans: "DM Sans", system-ui, sans-serif;
+  --heading: "Sora", system-ui, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  font: 16px/160% var(--sans);
+  color: var(--text);
+  background: var(--bg);
+  color-scheme: light dark;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #7c6fff;
+    --accent-bg: rgba(124, 111, 255, 0.12);
+    --accent-border: rgba(124, 111, 255, 0.3);
+
+    --text-h: #f0eeff;
+    --text: #a89ec8;
+    --text-muted: #6b6488;
+
+    --bg: #0e0d17;
+    --card-bg: #16141f;
+    --item-bg: #1c1a27;
+    --input-bg: #1c1a27;
+    --hover-bg: rgba(124, 111, 255, 0.08);
+
+    --border: #252233;
+    --border-hover: #3a3550;
+
+    --delete-hover-bg: rgba(248, 113, 113, 0.1);
+    --delete-color: #f87171;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+}
+
+#root {
+  min-height: 100svh;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--heading);
+  color: var(--text-h);
+}
+
+p {
+  margin: 0;
+}
